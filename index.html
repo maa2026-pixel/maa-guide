@@ -311,7 +311,7 @@
 
       .st0, .st2 {
         font-family: KozGoPr6N-Regular-83pv-RKSJ-H, 'Kozuka Gothic Pr6N';
-        font-size: 30px;
+        font-size: 31.5px;
       }
 
       .st3 {
@@ -323,7 +323,7 @@
       }
 
       .st5 {
-        fill: #d5ebec;
+        fill: #b8dedf;
       }
 
       .st6 {
@@ -581,7 +581,7 @@ function highlightOsakaMap(number) {
     ? ['13-1', '13-2'] : [key];
   selectedNumbers.forEach(selected => {
     document.querySelectorAll(`#map-svg [data-map-number="${CSS.escape(selected)}"]`).forEach(el => {
-      if (el.classList.contains('osaka-shape')) el.style.fill = '#d5ebec';
+      if (el.classList.contains('osaka-shape')) el.style.fill = '#b8dedf';
       if (el.classList.contains('osaka-arrow') || el.classList.contains('osaka-label')) el.style.fill = '#219899';
     });
   });
