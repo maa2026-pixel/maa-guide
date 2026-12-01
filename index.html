@@ -124,6 +124,21 @@
   #map-outer {
     position: relative;
   }
+  #map-caption-upper-right {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    z-index: 1;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 1px;
+    pointer-events: none;
+  }
+  #map-outer.osaka-map-active #map-caption-upper-right {
+    display: block;
+  }
   #map-overlay-left, #map-overlay-right {
     position: absolute;
     top: 0;
@@ -164,7 +179,7 @@
     margin: -30px auto -30px;
     display: block;
     transform: translateX(-20px);
-    overflow: visible; /* SVG枠からはみ出す「作品配置図」の末尾を切らない */
+    overflow: visible;
   }
   #map-outer.osaka-map-active #map-overlay-left,
   #map-outer.osaka-map-active #map-overlay-right { display: none; }
@@ -178,6 +193,25 @@
   /* キーボード操作時のみ控えめなフォーカス表示を維持 */
   #map-svg .osaka-hit-area:focus-visible {
     outline: 1px dashed #888;
+  }
+
+  /* Mobile: remove excess SVG whitespace and use the available width (no swipe). */
+  @media (max-width: 600px) {
+    #map-outer.osaka-map-active #map-wrap {
+      overflow-x: hidden;
+      overflow-y: visible;
+      padding: 8px 4px 8px;
+    }
+    #map-outer.osaka-map-active #map-svg {
+      width: 95%;
+      max-width: none;
+      margin: 0 auto;
+      transform: none;
+    }
+    #map-outer.osaka-map-active #map-caption-upper-right {
+      top: 7px;
+      right: 12px;
+    }
   }
   #page-nav {
     display: flex;
@@ -221,6 +255,7 @@
   </div>
 
   <div id="map-outer">
+    <span id="map-caption-upper-right">作品配置図</span>
     <div id="map-overlay-left"></div>
     <div id="map-overlay-right"></div>
     <div id="map-wrap">
@@ -257,7 +292,6 @@
         <text x="586" y="73" text-anchor="middle" font-size="9" fill="#888">1</text>
         <rect id="map-2"  x="564" y="6"  width="44" height="38" fill="none" stroke="#888" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
         <text x="586" y="29" text-anchor="middle" font-size="9" fill="#888">2</text>
-        <text x="620" y="54" text-anchor="start" font-size="12" fill="#aaa" font-family="'Shippori Mincho', serif" letter-spacing="1">作品配置図</text>
       </svg>
     </div>
   </div>
@@ -372,7 +406,7 @@
 <text class="st2 osaka-label" data-map-number="9" id="osaka-osaka-label-9" transform="translate(380.3 262.2)"><tspan x="0" y="0">9</tspan></text>
 <polygon class="st1 osaka-arrow" data-map-number="10" id="osaka-osaka-arrow-10" points="342.9 223.6 330 210.7 317 223.6 342.9 223.6"/>
 <text class="st2 osaka-label" data-map-number="10" id="osaka-osaka-label-10" transform="translate(313.2 262.2)"><tspan x="0" y="0">10</tspan></text>
-<text fill="#aaa" font-family="'Shippori Mincho', serif" font-size="31" id="osaka-map-caption" letter-spacing="1" x="1424.2" y="568">作品配置図</text></svg>
+</svg>
 </template>
 
   <div id="anchor-btn-wrap" style="display:flex;justify-content:flex-end;padding:0 20px 0;">
@@ -516,7 +550,16 @@ function ensureOsakaMap() {
   if (!current || current.getAttribute('data-osaka-map') !== '1') {
     current.outerHTML = osakaMapMarkup;
   }
+  updateOsakaMapViewport();
 }
+
+function updateOsakaMapViewport() {
+  const svg = document.getElementById('map-svg');
+  if (!svg || svg.getAttribute('data-osaka-map') !== '1') return;
+  const mobile = window.matchMedia('(max-width: 600px)').matches;
+  svg.setAttribute('viewBox', mobile ? '175 115 1235 855' : '0 0 1569.8 1100');
+}
+window.addEventListener('resize', updateOsakaMapViewport);
 
 function resetOsakaMapColors() {
   const svg = document.getElementById('map-svg');
