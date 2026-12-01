@@ -149,6 +149,36 @@
     min-width: 927px;
     height: 120px;
   }
+
+  /* Osaka exhibition map style for all work detail pages */
+  #map-outer.osaka-map-active #map-wrap {
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding: 10px 8px 8px;
+  }
+  #map-outer.osaka-map-active #map-svg {
+    min-width: 0;
+    width: 90%;
+    max-width: 648px;
+    height: auto;
+    margin: -30px auto -30px;
+    display: block;
+    transform: translateX(-20px);
+    overflow: visible; /* SVG枠からはみ出す「作品配置図」の末尾を切らない */
+  }
+  #map-outer.osaka-map-active #map-overlay-left,
+  #map-outer.osaka-map-active #map-overlay-right { display: none; }
+  /* SVGタップ領域のブラウザ標準の青いフォーカス枠を非表示 */
+  #map-svg .osaka-hit-area {
+    -webkit-tap-highlight-color: transparent;
+  }
+  #map-svg .osaka-hit-area:focus {
+    outline: none;
+  }
+  /* キーボード操作時のみ控えめなフォーカス表示を維持 */
+  #map-svg .osaka-hit-area:focus-visible {
+    outline: 1px dashed #888;
+  }
   #page-nav {
     display: flex;
     justify-content: space-between;
@@ -175,7 +205,7 @@
 <body>
 <div id="list-view">
   <div id="header">
-    <img src="header.png" alt="千年先の風景 人智を超えた設計と挑戦">
+    <img src="https://raw.githubusercontent.com/maa2026-pixel/maa-guide/main/header.png" alt="千年先の風景 人智を超えた設計と挑戦">
   </div>
   <div id="header-band"></div>
   <ul id="work-list"></ul>
@@ -231,6 +261,119 @@
       </svg>
     </div>
   </div>
+
+<template id="osaka-map-template">
+<svg data-name="レイヤー_1" data-osaka-map="1" id="map-svg" preserveAspectRatio="xMidYMid meet" version="1.1" viewBox="0 0 1569.8 1100" xmlns="http://www.w3.org/2000/svg">
+<!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+<defs>
+<style>
+      .st0 {
+        letter-spacing: 0em;
+      }
+
+      .st0, .st1, .st2 {
+        fill: #219899;
+      }
+
+      .st0, .st2 {
+        font-family: KozGoPr6N-Regular-83pv-RKSJ-H, 'Kozuka Gothic Pr6N';
+        font-size: 30px;
+      }
+
+      .st3 {
+        fill: #e0e1e1;
+      }
+
+      .st4 {
+        fill: #bbbcbc;
+      }
+
+      .st5 {
+        fill: #d5ebec;
+      }
+
+      .st6 {
+        fill: none;
+        stroke: #e9eaea;
+        stroke-linecap: square;
+        stroke-width: 2.2px;
+      }
+    </style>
+</defs>
+<path class="st6" d="M1369.9,862.1h-465v-101h-74v101"/>
+<path class="st6" d="M261.9,948.1v-185h-62V217.1h61v-71h197v72h37v393h170v-265h500v-112h205"/>
+<path class="st6" d="M199.9,217.1h61"/>
+<path class="st6" d="M457.9,146.1v71"/>
+<path class="st6" d="M506.9,611.1h158"/>
+<path class="st6" d="M664.9,346.1v265"/>
+<path class="st6" d="M434.9,948.1v-132.2"/>
+<path class="st6" d="M261.9,862.1v86"/>
+<rect class="st6" height="101" width="73" x="831.9" y="761.1"/>
+<line class="st6" x1="434.9" x2="434.9" y1="948.1" y2="900.1"/>
+<line class="st6" x1="831.9" x2="831.9" y1="862.1" y2="862.1"/>
+<path class="st6" d="M541.7,948.1h-279.8"/>
+<path class="st6" d="M1369.9,948.1h-683"/>
+<path class="st6" d="M1369.9,234.1v714"/>
+<g id="osaka-entrance-label" transform="translate(617 947) scale(1.5) translate(-617 -947)">
+<path class="st4" d="M599.1,947.1h1.5c0,.2-.1.3-.4.3v6.4h-1.1v-1h-10.4v1.1h-1v-6.8h1.4c0,.2-.1.3-.4.3v4.3h4.6v-5.6h-5v-5.6h1.4c0,.2-.1.3-.4.3v4.2h4v-6h1.4c0,.2-.1.3-.3.4v5.6h4.1v-4.5h1.4c0,.2,0,.3-.3.3v5.3h-5.2v5.6h4.7V947.1Z"/>
+<path class="st4" d="M609.5,940h1.1c0,2.8.4,9,6.8,12.9-.2.2-.6.6-.8.9-4.2-2.5-5.9-6.2-6.6-9.3-1.2,4.2-3.3,7.4-6.6,9.3-.2-.2-.6-.6-.9-.8,3.5-1.9,5.6-5.3,6.6-9.9l.7.1c-.2-.8-.2-1.5-.3-2.1h-4v-1.1h4Z"/>
+<path class="st4" d="M620.1,948.4c-.3-.9-.5-2.1-.5-3,0-1.5.2-3.2.6-5.3l1.6.3c-.1.2-.3.2-.5.3-.3,1.3-.6,3.3-.6,4.6s0,.7,0,.9c.4-.8,1-1.9,1.3-2.5.2.2.5.5.7.7-1.2,2.1-1.6,2.7-1.6,3.4s0,.3,0,.4L620.1,948.4ZM628.7,939.7c0,.2-.2.3-.5.4.2,1.3.3,3.7.3,5.5,0,3.1-1.1,5.9-5.9,7.9-.2-.3-.6-.7-.8-.9,4.3-1.7,5.5-4.4,5.5-7s-.2-4.3-.4-6h1.8Z"/>
+<path class="st4" d="M632.2,940.4h12.6v13.2h-1.1v-1.3h-10.4v1.4h-1.1V940.4ZM633.3,951.2h10.4v-9.7h-10.4V951.2Z"/>
+</g>
+<rect class="st5 osaka-shape" data-map-number="1" height="73" id="osaka-osaka-shape-1" transform="translate(1608.2863 -128.5117) rotate(90)" width="14.3" x="861.3" y="703.4"/>
+<polygon class="st1 osaka-arrow" data-map-number="1" id="osaka-osaka-arrow-1" points="881.6 709.8 868.6 722.8 855.6 709.8 881.6 709.8"/>
+<rect class="st5 osaka-shape" data-map-number="2" height="136.3" id="osaka-osaka-shape-2" transform="translate(1826.8342 -147.1095) rotate(90)" width="13.3" x="980.3" y="771.7"/>
+<rect class="st5 osaka-shape" data-map-number="3" height="136.3" id="osaka-osaka-shape-3" transform="translate(1973.5271 -293.8024) rotate(90)" width="13.3" x="1127" y="771.7"/>
+<rect class="st5 osaka-shape" data-map-number="4" height="136.3" id="osaka-osaka-shape-4" transform="translate(2120.22 -440.4953) rotate(90)" width="13.3" x="1273.7" y="771.7"/>
+<rect class="st3" height="437.2" transform="translate(2697.7398 1118.1493) rotate(-180)" width="14.3" x="1341.7" y="340.5"/>
+<rect class="st3" height="524.1" transform="translate(209.063 1978.8315) rotate(-90)" width="14.3" x="1086.8" y="622.8"/>
+<rect class="st5 osaka-shape" data-map-number="11" height="86.7" id="osaka-osaka-shape-11" transform="translate(440.3 559) rotate(-180)" width="14.3" x="213" y="236.2"/>
+<rect class="st5 osaka-shape" data-map-number="12" height="86.7" id="osaka-osaka-shape-12" transform="translate(440.3 769) rotate(-180)" width="14.3" x="213" y="341.1"/>
+<rect class="st5 osaka-shape" data-map-number="13-1" height="86.7" id="osaka-osaka-shape-13-1" transform="translate(440.3 979) rotate(-180)" width="14.3" x="213" y="446.1"/>
+<rect class="st5 osaka-shape" data-map-number="13-2" height="86.7" id="osaka-osaka-shape-13-2" transform="translate(440.2625 1188.9346) rotate(-180)" width="14.3" x="213" y="551.1"/>
+<rect class="st5 osaka-shape" data-map-number="14" height="86.7" id="osaka-osaka-shape-14" transform="translate(440.2625 1398.916) rotate(-180)" width="14.3" x="213" y="656.1"/>
+<rect class="st3" height="151.6" transform="translate(-56.9838 1215.3111) rotate(-90)" width="14.3" x="572" y="560.4"/>
+<rect class="st3" height="137.5" transform="translate(-575.7485 1272.5465) rotate(-90)" width="14.3" x="341.3" y="855.4"/>
+<rect class="st5 osaka-shape" data-map-number="5" height="186" id="osaka-osaka-shape-5" transform="translate(1521.5848 -1013.8083) rotate(90)" width="14.3" x="1260.6" y="160.9"/>
+<rect class="st5 osaka-shape" data-map-number="6" height="364.6" id="osaka-osaka-shape-6" transform="translate(1323.0203 -583.691) rotate(90)" width="14.3" x="946.2" y="187.4"/>
+<rect class="st5 osaka-shape" data-map-number="7" height="242.2" id="osaka-osaka-shape-7" transform="translate(1381.7682 966.4657) rotate(-180)" width="14.3" x="683.8" y="362.1"/>
+<rect class="st5 osaka-shape" data-map-number="8-1" height="231.6" id="osaka-osaka-shape-8-1" width="14.3" x="466.5" y="379.6"/>
+<rect class="st5 osaka-shape" data-map-number="8-2" height="105.2" id="osaka-osaka-shape-8-2" width="14.3" x="466.5" y="248.2"/>
+<rect class="st5 osaka-shape" data-map-number="9" height="14.3" id="osaka-osaka-shape-9" width="132.5" x="295.5" y="160.3"/>
+<rect class="st5 osaka-shape" data-map-number="10" height="14.3" id="osaka-osaka-shape-10" width="132.5" x="295.5" y="183.4"/>
+<text class="st2 osaka-label" data-map-number="1" id="osaka-osaka-label-1" transform="translate(860.1 692.3)"><tspan x="0" y="0">1</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="7" id="osaka-osaka-arrow-7" points="721 466.9 708 479.8 721 492.8 721 466.9"/>
+<text class="st2 osaka-label" data-map-number="7" id="osaka-osaka-label-7" transform="translate(737.4 489.6)"><tspan x="0" y="0">7</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="11" id="osaka-osaka-arrow-11" points="255.1 262.2 242.1 275.2 255.1 288.2 255.1 262.2"/>
+<text class="st2 osaka-label" data-map-number="11" id="osaka-osaka-label-11" transform="translate(263.5 284.6)"><tspan x="0" y="0">11</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="12" id="osaka-osaka-arrow-12" points="255.1 371.3 242.1 384.3 255.1 397.3 255.1 371.3"/>
+<text class="st2 osaka-label" data-map-number="12" id="osaka-osaka-label-12" transform="translate(263.5 393.7)"><tspan x="0" y="0">12</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="13-1" id="osaka-osaka-arrow-13-1" points="255.1 478.8 242.1 491.8 255.1 504.8 255.1 478.8"/>
+<text class="st2 osaka-label" data-map-number="13-1" id="osaka-osaka-label-13-1" transform="translate(263.2 503.5)"><tspan x="0" y="0">13-1</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="13-2" id="osaka-osaka-arrow-13-2" points="255.1 582.4 242.1 595.4 255.1 608.4 255.1 582.4"/>
+<text class="st2 osaka-label" data-map-number="13-2" id="osaka-osaka-label-13-2" transform="translate(263.2 607.1)"><tspan x="0" y="0">13-2</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="14" id="osaka-osaka-arrow-14" points="255.1 687 242.1 700 255.1 713 255.1 687"/>
+<text class="st0 osaka-label" data-map-number="14" id="osaka-osaka-label-14" transform="translate(262.9 711.7)"><tspan x="0" y="0">14</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="8-1" id="osaka-osaka-arrow-8-1" points="435.9 478.2 448.9 491.2 435.9 504.2 435.9 478.2"/>
+<text class="st2 osaka-label" data-map-number="8-1" id="osaka-osaka-label-8-1" transform="translate(380.2 501.8)"><tspan x="0" y="0">8-1</tspan></text>
+<text class="st2 osaka-label" data-map-number="8-2" id="osaka-osaka-label-8-2" transform="translate(380.2 335.3)"><tspan x="0" y="0">8-2</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="8-2" id="osaka-osaka-arrow-8-2" points="435.9 313.4 448.9 326.4 435.9 339.4 435.9 313.4"/>
+<polygon class="st1 osaka-arrow" data-map-number="2" id="osaka-osaka-arrow-2" points="997.3 808.8 984.3 821.7 971.4 808.8 997.3 808.8"/>
+<text class="st2 osaka-label" data-map-number="2" id="osaka-osaka-label-2" transform="translate(975.9 791.3)"><tspan x="0" y="0">2</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="3" id="osaka-osaka-arrow-3" points="1146.4 808.8 1133.4 821.7 1120.4 808.8 1146.4 808.8"/>
+<text class="st2 osaka-label" data-map-number="3" id="osaka-osaka-label-3" transform="translate(1124.9353 791.2845)"><tspan x="0" y="0">3</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="4" id="osaka-osaka-arrow-4" points="1293.3 808.8 1280.4 821.7 1267.4 808.8 1293.3 808.8"/>
+<text class="st2 osaka-label" data-map-number="4" id="osaka-osaka-label-4" transform="translate(1271.8892 791.2845)"><tspan x="0" y="0">4</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="5" id="osaka-osaka-arrow-5" points="1280.1 285.6 1267.2 272.6 1254.2 285.6 1280.1 285.6"/>
+<text class="st2 osaka-label" data-map-number="5" id="osaka-osaka-label-5" transform="translate(1258.6993 324.1481)"><tspan x="0" y="0">5</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="6" id="osaka-osaka-arrow-6" points="966.3 401.6 953.4 388.6 940.4 401.6 966.3 401.6"/>
+<text class="st2 osaka-label" data-map-number="6" id="osaka-osaka-label-6" transform="translate(944.9 440.2)"><tspan x="0" y="0">6</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="9" id="osaka-osaka-arrow-9" points="401.8 223.6 388.8 210.7 375.9 223.6 401.8 223.6"/>
+<text class="st2 osaka-label" data-map-number="9" id="osaka-osaka-label-9" transform="translate(380.3 262.2)"><tspan x="0" y="0">9</tspan></text>
+<polygon class="st1 osaka-arrow" data-map-number="10" id="osaka-osaka-arrow-10" points="342.9 223.6 330 210.7 317 223.6 342.9 223.6"/>
+<text class="st2 osaka-label" data-map-number="10" id="osaka-osaka-label-10" transform="translate(313.2 262.2)"><tspan x="0" y="0">10</tspan></text>
+<text fill="#aaa" font-family="'Shippori Mincho', serif" font-size="31" id="osaka-map-caption" letter-spacing="1" x="1424.2" y="568">作品配置図</text></svg>
+</template>
 
   <div id="anchor-btn-wrap" style="display:flex;justify-content:flex-end;padding:0 20px 0;">
     <svg onclick="document.getElementById('vimeo-section').scrollIntoView({behavior:'smooth'})" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36.55 51.15" width="57" height="57" style="cursor:pointer;">
@@ -322,23 +465,98 @@ const works = [
 ];
 
 const list = document.getElementById('work-list');
-works.forEach((w, i) => {
+// 大阪展トップメニューのみを変更。works（解説・音声）と詳細画面の処理は原文から変更しない。
+// sourceTitleは現行の作品IDとしてタイトルを利用。番号は表示用に限定する。
+const osakaMenu = [
+  [null, '展示会コンセプト', '展示会コンセプト'],
+  [null, '月明洞の概要', '月明洞の概要'],
+  ['1', '月明洞の地形', '月明洞の地形'],
+  ['2', '噴火口の形象', '噴火口の形象'],
+  ['3', '月明洞の様子', '月明洞の様子'],
+  ['4', '月明湖（ウォルミョンコ）', '月明湖（ウォルミョンコ）'],
+  ['5', '神様の滝と東屋', '神様の滝と東屋'],
+  ['6', '月明洞のパノラマ', '月明洞のパノラマ'],
+  ['7', '野心作', '野心作'],
+  ['8-1', '開発後の姿', '開発後の姿'],
+  ['8-2', '開発前の姿（1990年代初頭）', '開発前の姿（1990年代初頭）'],
+  ['9', '自画像岩', '自画像岩'],
+  ['10', 'ラクダ岩', 'ラクダ岩'],
+  ['11', '芝生', '芝生'],
+  ['12', '運動場', '運動場'],
+  ['13-1', '聖霊の滝', '聖霊の滝の東屋・聖霊の滝'],
+  ['13-2', '聖霊の滝と東屋', '聖霊の滝の東屋・聖霊の滝'],
+  ['14', '聖霊道', '聖霊道'],
+];
+osakaMenu.forEach(([number, label, sourceTitle]) => {
   const li = document.createElement('li');
-  const numHtml = w.num !== null ? `<span class="num">${w.num}</span>` : `<span class="num"></span>`;
-  const noNum = w.num === null ? ' class="no-num"' : '';
-  li.innerHTML = `<a href="#"${noNum} onclick="showDetail(${i}); return false;">${numHtml}<span class="title-text">${w.title}</span><span class="material-symbols-outlined" style="font-size:19px;color:#666;margin-right:-20px;">arrow_forward_ios</span></a>`;
+  const sourceIndex = works.findIndex(w => w.title === sourceTitle);
+  if (sourceIndex === -1) throw new Error('作品が見つかりません: ' + sourceTitle);
+  const numHtml = number === null ? '<span class="num"></span>' : `<span class="num">${number}</span>`;
+  const noNum = number === null ? ' class="no-num"' : '';
+  const jsNumber = number === null ? 'null' : "'" + number + "'";
+  li.innerHTML = `<a href="#"${noNum} onclick="showDetail(${sourceIndex}, ${jsNumber}); return false;">${numHtml}<span class="title-text">${label}</span><span class="material-symbols-outlined" style="font-size:19px;color:#666;margin-right:-20px;">arrow_forward_ios</span></a>`;
   list.appendChild(li);
 });
 
-function showDetail(i) {
+// 13-1 and 13-2 share one detail page; leave both top-menu rows intact.
+const osakaPages = osakaMenu
+  .filter(([number]) => number !== '13-2')
+  .map(([number, label, sourceTitle]) => number === '13-1'
+    ? ['13-1・13-2', sourceTitle, sourceTitle]
+    : [number, label, sourceTitle]);
+
+const osakaMapMarkup = document.getElementById('osaka-map-template').innerHTML.trim();
+const menuNumberToSourceIndex = {};
+osakaMenu.forEach(([number, label, sourceTitle]) => {
+  if (number !== null) menuNumberToSourceIndex[String(number)] = works.findIndex(w => w.title === sourceTitle);
+});
+
+function ensureOsakaMap() {
+  const current = document.getElementById('map-svg');
+  if (!current || current.getAttribute('data-osaka-map') !== '1') {
+    current.outerHTML = osakaMapMarkup;
+  }
+}
+
+function resetOsakaMapColors() {
+  const svg = document.getElementById('map-svg');
+  if (!svg) return;
+  // Illustrator's .st* class rules override SVG fill attributes.
+  // Inline style must be used so non-selected elements actually turn grey.
+  svg.querySelectorAll('.osaka-shape').forEach(el => { el.style.fill = '#e0e1e1'; });
+  svg.querySelectorAll('.osaka-arrow').forEach(el => { el.style.fill = '#bbbcbc'; });
+  svg.querySelectorAll('.osaka-label').forEach(el => { el.style.fill = '#bbbcbc'; });
+}
+
+function highlightOsakaMap(number) {
+  ensureOsakaMap();
+  resetOsakaMapColors();
+  if (number === null || number === undefined) return;
+  const key = String(number);
+  // 13-1 と 13-2 は同じ展示箇所として、どちらのページでも両方を強調する。
+  const selectedNumbers = (key === '13-1' || key === '13-2' || key === '13-1・13-2')
+    ? ['13-1', '13-2'] : [key];
+  selectedNumbers.forEach(selected => {
+    document.querySelectorAll(`#map-svg [data-map-number="${CSS.escape(selected)}"]`).forEach(el => {
+      if (el.classList.contains('osaka-shape')) el.style.fill = '#d5ebec';
+      if (el.classList.contains('osaka-arrow') || el.classList.contains('osaka-label')) el.style.fill = '#219899';
+    });
+  });
+}
+
+function showDetail(i, displayNumber) {
   const w = works[i];
+  const requestedNumber = displayNumber !== undefined ? displayNumber : w.num;
+  const selectedNumber = (requestedNumber === '13-1' || requestedNumber === '13-2')
+    ? '13-1・13-2' : requestedNumber;
+  const mapOuter = document.getElementById('map-outer');
   const titleEl = document.getElementById('detail-title-text');
 
   if (w.hideTitle) {
     titleEl.style.display = 'none';
   } else {
     titleEl.style.display = '';
-    const titlePrefix = w.num !== null ? `<span id="detail-num">${w.num}</span>　` : '';
+    const titlePrefix = selectedNumber !== null ? `<span id="detail-num">${selectedNumber}</span>　` : '';
     titleEl.innerHTML = titlePrefix + w.title;
   }
 
@@ -431,47 +649,17 @@ function showDetail(i) {
 
   document.getElementById('anchor-btn-wrap').style.display = w.noAnchor ? 'none' : 'flex';
 
-  document.querySelectorAll('#map-svg rect').forEach(r => {
-    r.setAttribute('fill', 'none');
-    r.setAttribute('stroke', '#ccc');
-    r.setAttribute('stroke-width', '1.5');
-    const t = r.nextElementSibling;
-    if (t) t.setAttribute('fill', '#aaa');
-  });
-
-  const numStr = w.num !== null ? String(w.num) : null;
-  if (numStr) {
-    const selector = numStr === '7'
-      ? `#map-7, #map-7a, #map-7b`
-      : `#map-${CSS.escape(numStr)}`;
-    const targets = document.querySelectorAll(selector);
-
-    targets.forEach(r => {
-      r.setAttribute('fill', 'rgba(26,158,160,0.3)');
-      r.setAttribute('stroke', '#1a9ea0');
-      r.setAttribute('stroke-width', '0.5');
-      const t = r.nextElementSibling;
-      if (t) t.setAttribute('fill', '#1a9ea0');
-    });
-
+  if (!w.noMap) {
+    mapOuter.classList.add('osaka-map-active');
+    ensureOsakaMap();
+    highlightOsakaMap(selectedNumber);
     setTimeout(() => {
       window.scrollTo(0, 0);
-      const wrap = document.getElementById('map-wrap');
-      const viewBoxWidth = 700;
-      const svgW = 927;
-      const scale = svgW / viewBoxWidth;
-      const targetId = numStr === '7' ? 'map-7a' : `map-${numStr}`;
-      const target = document.getElementById(targetId);
-      if (target) {
-        const x = parseFloat(target.getAttribute('x'));
-        const tw = parseFloat(target.getAttribute('width'));
-        const centerPx = (x + tw / 2) * scale;
-        wrap.scrollLeft = Math.max(0, centerPx - wrap.clientWidth / 2);
-      }
       setupMapClicks();
-    }, 200);
+    }, 50);
   } else {
-    setTimeout(() => { setupMapClicks(); }, 200);
+    mapOuter.classList.remove('osaka-map-active');
+    setTimeout(() => { window.scrollTo(0, 0); }, 50);
   }
 
   if (typeof gtag !== 'undefined') {
@@ -481,39 +669,47 @@ function showDetail(i) {
     });
   }
 
-  window.currentIndex = i;
-  const prev2 = works[i - 1];
-  const next2 = works[i + 1];
+  // Use the Osaka top menu as the single source of truth for page navigation.
+  // The works array keeps the original explanation/audio associations.
+  const currentMenuIndex = osakaPages.findIndex(([number, , sourceTitle]) =>
+    number === (selectedNumber === null ? null : String(selectedNumber)) && sourceTitle === w.title
+  );
+  window.currentMenuIndex = currentMenuIndex;
+  const prevEntry = currentMenuIndex > 0 ? osakaPages[currentMenuIndex - 1] : null;
+  const nextEntry = currentMenuIndex >= 0 ? osakaPages[currentMenuIndex + 1] : null;
   const prevBtn = document.getElementById('nav-prev-btn');
   const nextBtn = document.getElementById('nav-next-btn');
+  const menuEntryTitle = ([number, label]) => (number === null ? '' : number + '　') + label;
 
-  if (prev2) {
+  if (prevEntry) {
     prevBtn.style.visibility = 'visible';
-    const prevPrefix = prev2.num !== null ? prev2.num + '　' : '';
-    document.getElementById('nav-prev-title').textContent = prevPrefix + prev2.title;
+    document.getElementById('nav-prev-title').textContent = menuEntryTitle(prevEntry);
     prevBtn.querySelector('.nav-label').textContent = '前のページ';
     prevBtn.onclick = () => movePage(-1);
   } else if (w.hideTitle) {
     prevBtn.style.visibility = 'visible';
     prevBtn.querySelector('.nav-label').textContent = 'ホームに戻る';
-    prevBtn.querySelector('.nav-title') && (prevBtn.querySelector('.nav-title').textContent = '');
+    document.getElementById('nav-prev-title').textContent = '';
     prevBtn.onclick = () => showList();
   } else {
     prevBtn.style.visibility = 'hidden';
   }
 
-  if (next2) {
+  if (nextEntry) {
     nextBtn.style.visibility = 'visible';
-    const nextPrefix = next2.num !== null ? next2.num + '　' : '';
-    document.getElementById('nav-next-title').textContent = nextPrefix + next2.title;
+    document.getElementById('nav-next-title').textContent = menuEntryTitle(nextEntry);
+    nextBtn.onclick = () => movePage(1);
   } else {
     nextBtn.style.visibility = 'hidden';
   }
 }
 
 function movePage(dir) {
-  const next = window.currentIndex + dir;
-  if (next >= 0 && next < works.length) showDetail(next);
+  const nextMenuIndex = window.currentMenuIndex + dir;
+  if (nextMenuIndex < 0 || nextMenuIndex >= osakaPages.length) return;
+  const [number, , sourceTitle] = osakaPages[nextMenuIndex];
+  const sourceIndex = works.findIndex(w => w.title === sourceTitle);
+  if (sourceIndex >= 0) showDetail(sourceIndex, number);
 }
 
 function setFont(size) {
@@ -563,50 +759,119 @@ mapWrap.addEventListener('touchmove', e => {
   if (dx > 10 || dy > 10) touchMoved = true;
 }, { passive: true });
 
+// 作品番号・矢印・展示壁を含む「四角い範囲」を、透明なタップ領域にする。
+// 図面自体の色・形・表示位置は変更しない。
+function createOsakaMapHitZones(svg) {
+  if (svg.querySelector('#osaka-hit-zones')) return;
+  const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  group.id = 'osaka-hit-zones';
+  const inverseMapMatrix = svg.getScreenCTM().inverse();
+
+  // 要素ごとの見た目の矩形を、SVGの座標系に変換する（回転した展示壁にも対応）。
+  function boundsInMap(element) {
+    const b = element.getBBox();
+    const matrix = element.getScreenCTM();
+    const points = [
+      [b.x, b.y], [b.x + b.width, b.y],
+      [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]
+    ].map(([x, y]) => {
+      const p = svg.createSVGPoint();
+      p.x = x;
+      p.y = y;
+      return p.matrixTransform(matrix).matrixTransform(inverseMapMatrix);
+    });
+    return {
+      left: Math.min(...points.map(p => p.x)),
+      top: Math.min(...points.map(p => p.y)),
+      right: Math.max(...points.map(p => p.x)),
+      bottom: Math.max(...points.map(p => p.y))
+    };
+  }
+
+  // 9と10の展示壁は並列しているため、表示番号を境に半分ずつ割り当てる。
+  const mapNumbers = osakaMenu.map(item => item[0]).filter(number => number !== null);
+  mapNumbers.forEach(number => {
+    const elements = Array.from(svg.querySelectorAll('[data-map-number]'))
+      .filter(el => el.getAttribute('data-map-number') === number);
+    if (!elements.length) return;
+    const bounds = elements.map(boundsInMap);
+    const box = {
+      left: Math.min(...bounds.map(b => b.left)) - 10,
+      top: Math.min(...bounds.map(b => b.top)) - 9,
+      right: Math.max(...bounds.map(b => b.right)) + 10,
+      bottom: Math.max(...bounds.map(b => b.bottom)) + 9
+    };
+
+    // 左端の縦並びは隣の展示領域に食い込ませない。
+    if (['11', '12', '13-1', '13-2', '14'].includes(number)) {
+      box.right = Math.min(box.right, 299);
+    }
+    if (number === '9' || number === '10') {
+      const edge = 355;
+      if (number === '9') box.left = edge;
+      if (number === '10') {
+        box.left = Math.max(box.left, 299);
+        box.right = edge;
+      }
+    }
+    if (number === '8-2') box.top = Math.max(box.top, 280);
+    if (number === '7') box.right = Math.min(box.right, 780);
+    if (number === '6') box.left = Math.max(box.left, 780);
+    // 下段の1〜4は隣接するため、境界線で区切って誤タップを防ぐ。
+    if (number === '1') box.right = Math.min(box.right, 911);
+    if (number === '2') { box.left = Math.max(box.left, 911); box.right = Math.min(box.right, 1060); }
+    if (number === '3') { box.left = Math.max(box.left, 1060); box.right = Math.min(box.right, 1207); }
+    if (number === '4') box.left = Math.max(box.left, 1207);
+
+    const area = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    area.setAttribute('x', box.left);
+    area.setAttribute('y', box.top);
+    area.setAttribute('width', Math.max(1, box.right - box.left));
+    area.setAttribute('height', Math.max(1, box.bottom - box.top));
+    area.setAttribute('fill', 'transparent');
+    area.setAttribute('stroke', 'none');
+    area.setAttribute('pointer-events', 'all');
+    area.setAttribute('data-map-number', number);
+    area.setAttribute('class', 'osaka-hit-area');
+    area.setAttribute('role', 'link');
+    area.setAttribute('tabindex', '0');
+    area.setAttribute('aria-label', `${number} の詳細ページへ`);
+    area.style.cursor = 'pointer';
+    area.style.touchAction = 'manipulation';
+    group.appendChild(area);
+  });
+  svg.appendChild(group);
+}
+
 function setupMapClicks() {
   const svg = document.getElementById('map-svg');
-  const wrap = document.getElementById('map-wrap');
-  wrap.querySelectorAll('.map-hit').forEach(el => el.remove());
-
-  document.querySelectorAll('#map-svg rect').forEach(r => {
-    const id = r.getAttribute('id');
-    if (!id) return;
-    const numStr = id.replace('map-', '').replace(/[ab]$/, '');
-    const idx = works.findIndex(w => w.num !== null && String(w.num) === numStr);
-    if (idx === -1) return;
-
-    const pt1 = svg.createSVGPoint();
-    pt1.x = parseFloat(r.getAttribute('x'));
-    pt1.y = parseFloat(r.getAttribute('y'));
-
-    const pt2 = svg.createSVGPoint();
-    pt2.x = pt1.x + parseFloat(r.getAttribute('width'));
-    pt2.y = pt1.y + parseFloat(r.getAttribute('height'));
-
-    const ctm = svg.getScreenCTM();
-    const wrapRect = wrap.getBoundingClientRect();
-
-    const p1 = pt1.matrixTransform(ctm);
-    const p2 = pt2.matrixTransform(ctm);
-    const x = p1.x - wrapRect.left + wrap.scrollLeft;
-    const y = p1.y - wrapRect.top;
-    const w2 = p2.x - p1.x;
-    const h2 = p2.y - p1.y;
-
-    const hit = document.createElement('div');
-    hit.className = 'map-hit';
-    hit.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w2}px;height:${h2}px;cursor:pointer;z-index:3;`;
-
-    hit.addEventListener('click', () => {
+  if (!svg || svg.getAttribute('data-osaka-map') !== '1') return;
+  createOsakaMapHitZones(svg);
+  svg.querySelectorAll('[data-map-number]').forEach(el => {
+    el.style.cursor = 'pointer';
+    if (el.dataset.clickBound === '1') return;
+    el.dataset.clickBound = '1';
+    if (el.classList.contains('osaka-hit-area')) {
+      el.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+      });
+    }
+    el.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const num = el.getAttribute('data-map-number');
+      const idx = menuNumberToSourceIndex[num];
+      if (idx === undefined || idx < 0) return;
       if (typeof gtag !== 'undefined') {
         gtag('event', 'map_tap', {
-          item_name: numStr
+          item_name: num
         });
       }
-      showDetail(idx);
+      showDetail(idx, num);
     });
-
-    wrap.appendChild(hit);
   });
 }
 
