@@ -315,11 +315,11 @@
       }
 
       .st3 {
-        fill: #e0e1e1;
+        fill: #d5d6d6;
       }
 
       .st4 {
-        fill: #bbbcbc;
+        fill: #a7a9a9;
       }
 
       .st5 {
@@ -328,7 +328,7 @@
 
       .st6 {
         fill: none;
-        stroke: #e9eaea;
+        stroke: #cfd2d2;
         stroke-linecap: square;
         stroke-width: 2.2px;
       }
@@ -566,9 +566,9 @@ function resetOsakaMapColors() {
   if (!svg) return;
   // Illustrator's .st* class rules override SVG fill attributes.
   // Inline style must be used so non-selected elements actually turn grey.
-  svg.querySelectorAll('.osaka-shape').forEach(el => { el.style.fill = '#e0e1e1'; });
-  svg.querySelectorAll('.osaka-arrow').forEach(el => { el.style.fill = '#bbbcbc'; });
-  svg.querySelectorAll('.osaka-label').forEach(el => { el.style.fill = '#bbbcbc'; });
+  svg.querySelectorAll('.osaka-shape').forEach(el => { el.style.fill = '#d5d6d6'; });
+  svg.querySelectorAll('.osaka-arrow').forEach(el => { el.style.fill = '#a7a9a9'; });
+  svg.querySelectorAll('.osaka-label').forEach(el => { el.style.fill = '#a7a9a9'; });
 }
 
 function highlightOsakaMap(number) {
